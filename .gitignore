@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
+# fine-tuned transformers are ~1 GB: keep them on Google Drive, not in git
+models/xlmr-*/
+models/*/

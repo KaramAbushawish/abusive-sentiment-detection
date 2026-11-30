@@ -1,0 +1,7 @@
+lang,split,tweets,offensive,not_offensive,offensive_%,avg_words
+en,train,11916,3960,7956,33.2,22.4
+en,val,1324,440,884,33.2,21.6
+en,test,860,240,620,27.9,24.4
+tr,train,28580,5518,23062,19.3,15.5
+tr,val,3176,613,2563,19.3,15.3
+tr,test,3528,716,2812,20.3,15.8
