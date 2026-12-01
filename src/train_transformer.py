@@ -41,6 +41,15 @@ PLANS = {
         ("xlm-roberta-base", ["tr"]),
         ("xlm-roberta-base", ["en", "tr"]),
     ],
+    # The proposal split in two halves, for short GPU sessions (part1 + part2 = proposal).
+    "part1": [
+        ("distilbert-base-uncased", ["en"]),
+        ("xlm-roberta-base", ["en"]),
+    ],
+    "part2": [
+        ("xlm-roberta-base", ["tr"]),
+        ("xlm-roberta-base", ["en", "tr"]),
+    ],
     # Optional extra: a Turkish-only BERT for comparison with XLM-R on Turkish.
     "extra": [("dbmdz/bert-base-turkish-cased", ["tr"])],
 }
@@ -236,7 +245,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, help="examples per split, for quick smoke tests")
     ap.add_argument("--out", default=str(ROOT / "results"))
     ap.add_argument("--save-model-to")
-    ap.add_argument("--save-demo-model", help="with --plan proposal: also save the EN+TR XLM-R model (seed 1) here")
+    ap.add_argument("--save-demo-model", help="with --plan: also save the EN+TR XLM-R model (seed 1) here")
     args = ap.parse_args()
 
     common = dict(epochs=args.epochs, lr=args.lr, batch_size=args.batch_size, max_len=args.max_len,
