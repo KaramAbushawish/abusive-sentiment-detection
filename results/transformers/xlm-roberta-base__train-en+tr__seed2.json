@@ -1,37 +1,68 @@
 {
-  "source": "notebook_log",
   "config": {
     "model": "xlm-roberta-base",
     "train_langs": [
       "en",
       "tr"
     ],
-    "seed": 2
+    "seed": 2,
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "max_len": 128,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "class_weights": true,
+    "limit": null,
+    "out": "/kaggle/working/results",
+    "save_model_to": null,
+    "name": "xlm-roberta-base__train-en+tr__seed2"
   },
   "best_val_macro_f1": 0.7811,
   "history": [
     {
       "epoch": 1,
       "train_loss": 0.5553,
-      "val_macro_f1": 0.7532
+      "val_macro_f1": 0.7532,
+      "val_macro_precision": 0.7373,
+      "val_macro_recall": 0.7992,
+      "val_accuracy": 0.7969,
+      "val_off_f1": 0.6493
     },
     {
       "epoch": 2,
       "train_loss": 0.4203,
-      "val_macro_f1": 0.7807
+      "val_macro_f1": 0.7807,
+      "val_macro_precision": 0.771,
+      "val_macro_recall": 0.7928,
+      "val_accuracy": 0.8362,
+      "val_off_f1": 0.6702
     },
     {
       "epoch": 3,
       "train_loss": 0.3415,
-      "val_macro_f1": 0.7811
+      "val_macro_f1": 0.7811,
+      "val_macro_precision": 0.7667,
+      "val_macro_recall": 0.8031,
+      "val_accuracy": 0.8318,
+      "val_off_f1": 0.6758
     }
   ],
   "test": {
     "en": {
-      "macro_f1": 0.7852
+      "macro_f1": 0.7852,
+      "macro_precision": 0.7743,
+      "macro_recall": 0.8032,
+      "accuracy": 0.8174,
+      "off_f1": 0.7021
     },
     "tr": {
-      "macro_f1": 0.7943
+      "macro_f1": 0.7943,
+      "macro_precision": 0.7839,
+      "macro_recall": 0.8069,
+      "accuracy": 0.8614,
+      "off_f1": 0.6768
     }
-  }
+  },
+  "minutes": 15.3
 }

@@ -52,15 +52,23 @@ Main findings:
    without seeing one Turkish label; an English-only model (DistilBERT) gets 0.452, near chance.
 3. **Joint EN+TR training** gives the best Turkish score (0.795 vs 0.790), a small gain, but costs
    about 2 points on English, with higher variance between seeds.
-4. **Swear words.** Of the English offensive tweets *without* a swear word, the TF-IDF SVM catches 44%,
-   DistilBERT 59% and XLM-R 63% (with swear words all catch 94–98%). The baseline mostly learns
-   "swear word = offensive"; transformers understand more of the context.
+4. **Swear words.** Offensive tweets *with* a swear word are easy for every model (94–98% caught).
+   The difference is in offensive tweets *without* one (seed 1):
+
+   | Model | EN: offensive, no swear word caught | TR: offensive, no swear word caught | TR: normal tweets wrongly flagged |
+   |---|---|---|---|
+   | TF-IDF baseline | 44% (SVM) | 52% (LR) | 9% |
+   | DistilBERT | 59% | – | – |
+   | XLM-R (same language) | 63% | 66% | 11% |
+   | XLM-R (EN+TR) | – | 69% | 12% |
+
+   The baseline mostly learns "swear word = offensive"; transformers understand more of the context,
+   at the price of slightly more false alarms. Zero-shot XLM-R (English only) catches just 49% of
+   Turkish tweets *with* swear words: it never learned Turkish slang.
 5. Text cleaning helps every baseline by +0.4 to +1.1 points over raw text.
 
 Full tables: `results/summary.md`. Chart: `results/figures/model_comparison.png`.
-The six Kaggle runs (XLM-R TR and EN+TR) are currently imported from the executed notebook's log
-(`src/import_kaggle_log.py`): macro F1 only, no precision/recall or predictions until
-`results_part2.zip` is added.
+Error files for manual labelling (fill in the `category` column): `results/error_analysis/`.
 
 ## How to run
 
