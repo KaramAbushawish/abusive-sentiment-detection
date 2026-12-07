@@ -1,0 +1,67 @@
+{
+  "config": {
+    "model": "xlm-roberta-base",
+    "train_langs": [
+      "en"
+    ],
+    "seed": 2,
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "max_len": 128,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "class_weights": true,
+    "limit": null,
+    "out": "/content/abusive-sentiment-detection/results",
+    "save_model_to": null,
+    "name": "xlm-roberta-base__train-en__seed2"
+  },
+  "best_val_macro_f1": 0.7621,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5854,
+      "val_macro_f1": 0.7599,
+      "val_macro_precision": 0.754,
+      "val_macro_recall": 0.7772,
+      "val_accuracy": 0.7757,
+      "val_off_f1": 0.6985
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4588,
+      "val_macro_f1": 0.7605,
+      "val_macro_precision": 0.7547,
+      "val_macro_recall": 0.7789,
+      "val_accuracy": 0.7757,
+      "val_off_f1": 0.7003
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3878,
+      "val_macro_f1": 0.7621,
+      "val_macro_precision": 0.7558,
+      "val_macro_recall": 0.7761,
+      "val_accuracy": 0.7795,
+      "val_off_f1": 0.6977
+    }
+  ],
+  "test": {
+    "en": {
+      "macro_f1": 0.7854,
+      "macro_precision": 0.7771,
+      "macro_recall": 0.7966,
+      "accuracy": 0.8209,
+      "off_f1": 0.698
+    },
+    "tr": {
+      "macro_f1": 0.6552,
+      "macro_precision": 0.6732,
+      "macro_recall": 0.644,
+      "accuracy": 0.7951,
+      "off_f1": 0.4356
+    }
+  },
+  "minutes": 4.7
+}

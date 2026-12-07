@@ -1,0 +1,67 @@
+{
+  "config": {
+    "model": "distilbert-base-uncased",
+    "train_langs": [
+      "en"
+    ],
+    "seed": 2,
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "max_len": 128,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "class_weights": true,
+    "limit": null,
+    "out": "/content/abusive-sentiment-detection/results",
+    "save_model_to": null,
+    "name": "distilbert-base-uncased__train-en__seed2"
+  },
+  "best_val_macro_f1": 0.7604,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5244,
+      "val_macro_f1": 0.7481,
+      "val_macro_precision": 0.7434,
+      "val_macro_recall": 0.7682,
+      "val_accuracy": 0.7628,
+      "val_off_f1": 0.6873
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4019,
+      "val_macro_f1": 0.7484,
+      "val_macro_precision": 0.7427,
+      "val_macro_recall": 0.7596,
+      "val_accuracy": 0.7681,
+      "val_off_f1": 0.6779
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3284,
+      "val_macro_f1": 0.7604,
+      "val_macro_precision": 0.7546,
+      "val_macro_recall": 0.7703,
+      "val_accuracy": 0.7802,
+      "val_off_f1": 0.6914
+    }
+  ],
+  "test": {
+    "en": {
+      "macro_f1": 0.7977,
+      "macro_precision": 0.7921,
+      "macro_recall": 0.8042,
+      "accuracy": 0.8337,
+      "off_f1": 0.7123
+    },
+    "tr": {
+      "macro_f1": 0.4549,
+      "macro_precision": 0.7994,
+      "macro_recall": 0.5052,
+      "accuracy": 0.7988,
+      "off_f1": 0.022
+    }
+  },
+  "minutes": 1.6
+}

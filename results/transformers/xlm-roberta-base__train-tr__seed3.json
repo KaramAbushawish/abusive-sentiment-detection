@@ -1,0 +1,36 @@
+{
+  "source": "notebook_log",
+  "config": {
+    "model": "xlm-roberta-base",
+    "train_langs": [
+      "tr"
+    ],
+    "seed": 3
+  },
+  "best_val_macro_f1": 0.7861,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.581,
+      "val_macro_f1": 0.7484
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4225,
+      "val_macro_f1": 0.7861
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3301,
+      "val_macro_f1": 0.7748
+    }
+  ],
+  "test": {
+    "en": {
+      "macro_f1": 0.7143
+    },
+    "tr": {
+      "macro_f1": 0.7941
+    }
+  }
+}

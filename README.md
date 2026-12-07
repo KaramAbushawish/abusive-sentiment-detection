@@ -14,11 +14,11 @@ language helps the other (cross-lingual transfer).
 | 1 | Data: load official splits, 10% validation, cleaning | ✅ done | `src/data.py` |
 | 2 | TF-IDF baselines: Logistic Regression, Linear SVM, Naive Bayes | ✅ done | `src/baselines.py` |
 | 3 | Text-cleaning ablation (raw / light / full) | ✅ done | `src/baselines.py` |
-| 4 | Transformers: DistilBERT (EN), XLM-RoBERTa (EN, TR), 3 seeds | ⏳ run on Colab | `notebooks/transformers_colab.ipynb` |
-| 5 | Cross-lingual: EN→TR, TR→EN, EN+TR joint | ⏳ run on Colab | same notebook |
-| 6 | Results tables + chart | ✅ script ready | `src/summarize.py` |
-| 7 | Error analysis (false positives / negatives, manual categories) | 🟡 baseline done, transformers after Colab | `src/error_analysis.py` |
-| 8 | Demo app | ✅ done (baseline), XLM-R after Colab | `app/app.py` |
+| 4 | Transformers: DistilBERT (EN), XLM-RoBERTa (EN, TR), 3 seeds | ✅ done (Colab + Kaggle) | `notebooks/` |
+| 5 | Cross-lingual: EN→TR, TR→EN, EN+TR joint | ✅ done | same notebooks |
+| 6 | Results tables + chart | ✅ done | `results/summary.md` |
+| 7 | Error analysis (false positives / negatives, manual categories) | 🟡 English done; Turkish needs `results_part2.zip` | `src/error_analysis.py` |
+| 8 | Demo app | ✅ done (baseline); XLM-R needs the saved model | `app/app.py` |
 | 9 | Final report and presentation | ⬜ | `reports/` |
 
 ## Data
@@ -33,20 +33,34 @@ Official test sets are used as given; 10% of each training set (stratified, seed
 validation. Raw files are in `data/raw/`, processed splits in `data/processed/`.
 The Turkish corpus is CC-BY; please cite both papers.
 
-## Results so far (test macro F1)
+## Results (test macro F1; transformers: mean ± std over 3 seeds)
 
-| Model | English | Turkish |
-|---|---|---|
-| TF-IDF + Logistic Regression | 0.725 | **0.768** |
-| TF-IDF + Linear SVM | 0.718 | 0.766 |
-| TF-IDF + Naive Bayes (Complement) | **0.730** | 0.759 |
+| Model | Trained on | English test | Turkish test |
+|---|---|---|---|
+| TF-IDF + Logistic Regression | same language | 0.725 | 0.768 |
+| TF-IDF + Linear SVM | same language | 0.718 | 0.766 |
+| TF-IDF + Naive Bayes (Complement) | same language | 0.730 | 0.759 |
+| DistilBERT | EN | **0.794 ± 0.003** | 0.452 ± 0.003 |
+| XLM-RoBERTa | EN | 0.788 ± 0.002 | 0.659 ± 0.005 *(zero-shot)* |
+| XLM-RoBERTa | TR | 0.707 ± 0.011 *(zero-shot)* | 0.790 ± 0.003 |
+| XLM-RoBERTa | EN + TR | 0.770 ± 0.013 | **0.795 ± 0.002** |
 
-Full cleaning helps every model by +0.4 to +1.1 points over raw text. Full tables: `results/summary.md`.
-For reference, Çöltekin (2020) reports 0.773 on Turkish with a classical model.
+Main findings:
+1. **Transformers beat the classical baselines** by about +6 points on English and +2–3 on Turkish.
+   For reference, Çöltekin (2020) reports 0.773 on Turkish with a classical model.
+2. **Cross-lingual transfer works partly.** XLM-R trained only on English reaches 0.659 on Turkish
+   without seeing one Turkish label; an English-only model (DistilBERT) gets 0.452, near chance.
+3. **Joint EN+TR training** gives the best Turkish score (0.795 vs 0.790), a small gain, but costs
+   about 2 points on English, with higher variance between seeds.
+4. **Swear words.** Of the English offensive tweets *without* a swear word, the TF-IDF SVM catches 44%,
+   DistilBERT 59% and XLM-R 63% (with swear words all catch 94–98%). The baseline mostly learns
+   "swear word = offensive"; transformers understand more of the context.
+5. Text cleaning helps every baseline by +0.4 to +1.1 points over raw text.
 
-First error-analysis finding: offensive tweets the baseline **misses** rarely contain swear words
-(4% EN / 3% TR, against 53% / 37% of the offensive tweets it gets right). The baseline mostly
-learns "swear word = offensive", which is what we expect the transformers to improve.
+Full tables: `results/summary.md`. Chart: `results/figures/model_comparison.png`.
+The six Kaggle runs (XLM-R TR and EN+TR) are currently imported from the executed notebook's log
+(`src/import_kaggle_log.py`): macro F1 only, no precision/recall or predictions until
+`results_part2.zip` is added.
 
 ## How to run
 

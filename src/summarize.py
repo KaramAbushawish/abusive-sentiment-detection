@@ -31,6 +31,9 @@ def load_transformer_runs() -> pd.DataFrame:
 
 
 def fmt(series: pd.Series) -> str:
+    series = series.dropna()
+    if series.empty:
+        return "–"
     if len(series) == 1:
         return f"{series.iloc[0]:.3f}"
     return f"{series.mean():.3f} ± {series.std(ddof=0):.3f}"
