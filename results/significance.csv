@@ -1,0 +1,7 @@
+comparison,test_tweets,diff_macro_f1,ci95_low,ci95_high,p_value,significant_0.05
+EN: XLM-R (EN) vs best TF-IDF (Naive Bayes),860,0.0582,0.023,0.0941,0.0006,True
+EN: DistilBERT vs XLM-R (EN),860,0.0061,-0.0136,0.026,0.541,False
+EN: XLM-R (EN) vs XLM-R (EN+TR),860,0.0175,0.0009,0.0342,0.039,True
+TR: XLM-R (TR) vs best TF-IDF (Log. Regression),3528,0.0228,0.0068,0.0392,0.0058,True
+TR: XLM-R (EN+TR) vs XLM-R (TR),3528,0.0046,-0.0027,0.0121,0.2114,False
+TR: XLM-R (TR) vs zero-shot XLM-R (EN),3528,0.1317,0.114,0.1496,0.0,True

@@ -17,7 +17,7 @@ language helps the other (cross-lingual transfer).
 | 4 | Transformers: DistilBERT (EN), XLM-RoBERTa (EN, TR), 3 seeds | ✅ done (Colab + Kaggle) | `notebooks/` |
 | 5 | Cross-lingual: EN→TR, TR→EN, EN+TR joint | ✅ done | same notebooks |
 | 6 | Results tables + chart | ✅ done | `results/summary.md` |
-| 7 | Error analysis (false positives / negatives, manual categories) | 🟡 English done; Turkish needs `results_part2.zip` | `src/error_analysis.py` |
+| 7 | Error analysis: automatic + manual (60 errors) + significance tests | ✅ done (manual categories: team to check) | `src/error_analysis.py`, `src/manual_review.py`, `src/significance.py` |
 | 8 | Demo app | ✅ done (baseline); XLM-R needs the saved model | `app/app.py` |
 | 9 | Final report and presentation | ⬜ | `reports/` |
 
@@ -66,6 +66,39 @@ Main findings:
    at the price of slightly more false alarms. Zero-shot XLM-R (English only) catches just 49% of
    Turkish tweets *with* swear words: it never learned Turkish slang.
 5. Text cleaning helps every baseline by +0.4 to +1.1 points over raw text.
+
+### Statistical significance (paired bootstrap, 10,000 resamples, seeds averaged)
+
+| Comparison | Δ macro F1 | 95% CI | p | Significant? |
+|---|---|---|---|---|
+| EN: XLM-R (EN) vs best TF-IDF | +0.058 | [+0.023, +0.094] | < 0.001 | yes |
+| EN: DistilBERT vs XLM-R (EN) | +0.006 | [−0.014, +0.026] | 0.54 | no |
+| EN: XLM-R (EN) vs XLM-R (EN+TR) | +0.018 | [+0.001, +0.034] | 0.04 | yes (borderline) |
+| TR: XLM-R (TR) vs best TF-IDF | +0.023 | [+0.007, +0.039] | 0.006 | yes |
+| TR: XLM-R (EN+TR) vs XLM-R (TR) | +0.005 | [−0.003, +0.012] | 0.21 | **no** |
+| TR: XLM-R (TR) vs zero-shot XLM-R (EN) | +0.132 | [+0.114, +0.150] | < 0.001 | yes |
+
+So: transformers really beat the baselines in both languages; DistilBERT and XLM-R are tied on
+English; **adding English data does not significantly help Turkish**, and adding Turkish data slightly
+hurts English. `src/significance.py`, `results/significance.md`.
+
+### Manual error analysis (60 errors of XLM-R, draft to be checked by the team)
+
+| Category | EN FP | EN FN | TR FP | TR FN |
+|---|---|---|---|---|
+| Strong opinion on a sensitive topic (politics, religion, sport, violence) | 7 | 0 | 10 | 0 |
+| Implicit insult without swear words | 0 | 9 | 0 | 7 |
+| Sarcasm, irony or humour | 1 | 3 | 2 | 1 |
+| Casual or playful swearing | 2 | 0 | 2 | 0 |
+| Turkish idiom, proverb or disguised slang | 0 | 0 | 0 | 4 |
+| Needs conversation context | 1 | 0 | 1 | 0 |
+| Debatable gold label | 4 | 3 | 0 | 3 |
+
+False alarms come mostly from **controversial topics** (the model confuses "sensitive" with
+"offensive"); missed offences are mostly **insults without swear words**; Turkish adds **idioms and
+proverbs** (e.g. "ahı tutar", "kahpe" in a proverb). About 1 in 6 sampled errors has a **debatable
+gold label**, which limits how high any model can score. Tweets, categories and notes:
+`results/error_analysis/manual_review.csv` (edit `src/manual_review.py` to change a category).
 
 Full tables: `results/summary.md`. Chart: `results/figures/model_comparison.png`.
 Error files for manual labelling (fill in the `category` column): `results/error_analysis/`.
